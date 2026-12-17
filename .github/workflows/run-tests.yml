@@ -1,0 +1,35 @@
+name: Run QA tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run unit tests
+        run: python -m pytest -v lab06_unit
+      - name: Run browser tests
+        env:
+          CHROME_NO_SANDBOX: '1'
+        run: |
+          export CHROME_BINARY="$(command -v google-chrome)"
+          if command -v chromedriver >/dev/null; then
+            export CHROMEDRIVER="$(command -v chromedriver)"
+          fi
+          python -m pytest -v lab03_login lab04_contact
