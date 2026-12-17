@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контактная форма</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+           padding: 20px; background: #f2edf9; color: #271b38; font: 16px system-ui, sans-serif; }
+    main { width: min(100%, 460px); padding: 28px; background: white; border-radius: 18px;
+           box-shadow: 0 14px 48px #3d265721; }
+    h1 { margin-top: 0; }
+    label { display: block; margin-bottom: 12px; }
+    input, textarea { display: block; margin-top: 5px; padding: 9px; width: 100%;
+                      border: 1px solid #bdaccd; border-radius: 7px; font: inherit; }
+    textarea { min-height: 95px; resize: vertical; }
+    button { padding: 10px 16px; border: 0; border-radius: 8px; background: #5a308a;
+             color: white; cursor: pointer; font: inherit; }
+    #error { color: #982c4a; } #success { color: #22623f; }
+    #error:empty, #success:empty { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Связаться с нами</h1>
+  <form id="contact-form" novalidate>
+    <label>Имя<input id="name" name="name" required></label>
+    <label>Почта<input id="email" name="email" type="email" required></label>
+    <label>Сообщение<textarea id="message" name="message" required></textarea></label>
+    <button id="send" type="submit">Отправить</button>
+    <p id="error" role="alert"></p>
+    <p id="success" role="status"></p>
+  </form>
+</main>
+<script>
+  const form = document.querySelector('#contact-form');
+  const error = document.querySelector('#error');
+  const success = document.querySelector('#success');
+  const emailField = document.querySelector('#email');
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = data.get('name').trim();
+    const email = data.get('email').trim();
+    const message = data.get('message').trim();
+    error.textContent = '';
+    success.textContent = '';
+
+    if (!name) {
+      error.textContent = 'Укажите имя';
+    } else if (!email || emailField.validity.typeMismatch) {
+      error.textContent = 'Укажите корректную почту';
+    } else if (!message) {
+      error.textContent = 'Введите сообщение';
+    } else {
+      success.textContent = 'Сообщение отправлено';
+      form.reset();
+    }
+  });
+</script>
+</body>
+</html>
